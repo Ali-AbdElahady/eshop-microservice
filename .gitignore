@@ -361,3 +361,9 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Documentation, Tasks, and Postman
+docs/
+postman/
+Tasks/
+*.postman_collection.json
