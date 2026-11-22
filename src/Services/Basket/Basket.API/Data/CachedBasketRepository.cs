@@ -1,11 +1,13 @@
 using System.Text.Json;
 using Microsoft.Extensions.Caching.Distributed;
+using Microsoft.Extensions.Logging;
 
 namespace Basket.API.Data;
 
 public class CachedBasketRepository(
     IBasketRepository repository,
-    IDistributedCache cache) : IBasketRepository
+    IDistributedCache cache,
+    ILogger<CachedBasketRepository> logger) : IBasketRepository
 {
     private static readonly DistributedCacheEntryOptions CacheOptions = new()
     {
@@ -29,9 +31,11 @@ public class CachedBasketRepository(
                     return cachedCart;
                 }
             }
-            catch (JsonException)
+            catch (JsonException exception)
             {
-                // Treat a malformed cache entry as a miss and refresh it from persistence.
+                logger.LogWarning(exception,
+                    "Unable to deserialize cached basket for cache key {CacheKey}. Refreshing it from persistence.",
+                    cacheKey);
             }
         }
 
