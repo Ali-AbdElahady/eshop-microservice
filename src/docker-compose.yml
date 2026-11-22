@@ -17,6 +17,10 @@ services:
       context: .
       dockerfile: Services/Basket/Basket.API/Dockerfile
 
+  redis:
+    image: redis:7-alpine
+
 volumes:
   postgres_catalog:
   postgres_basket:
+  redis_data:

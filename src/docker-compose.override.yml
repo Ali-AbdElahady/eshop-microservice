@@ -23,6 +23,15 @@ services:
     volumes:
       - postgres_basket:/var/lib/postgresql/data
 
+  redis:
+    container_name: redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: ["redis-server", "--appendonly", "yes"]
+
   catalog.api:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
@@ -44,8 +53,10 @@ services:
       - ASPNETCORE_HTTP_PORTS=8080
       - ASPNETCORE_HTTPS_PORTS=8081
       - ConnectionStrings__DefaultConnection=Server=basketdb;Port=5432;Database=BasketDb;User Id=postgres;Password=Equalizer@3;Include Error Detail=true
+      - ConnectionStrings__Redis=redis:6379
     depends_on:
       - basketdb
+      - redis
     ports:
       - "6001:8080"
       - "6061:8081"
