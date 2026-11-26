@@ -12,7 +12,7 @@ public class DiscountService(DiscountContext dbContext, ILogger<DiscountService>
     public async override Task<CouponModel> GetDiscount(GetDiscountRequest request, ServerCallContext context)
     {
         var coupon = await dbContext
-            .Coupons
+            .Coupons 
             .FirstOrDefaultAsync(x => x.ProductName == request.ProductName);
 
         if (coupon is null)

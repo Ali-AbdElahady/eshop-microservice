@@ -9,7 +9,8 @@
         "catalog.api": "StartDebugging",
         "basket.api": "StartDebugging",
         "basketdb": "StartWithoutDebugging",
-        "catalogdb": "StartWithoutDebugging"
+        "catalogdb": "StartWithoutDebugging",
+        "discount.grpc": "StartDebugging"
       }
     }
   }
