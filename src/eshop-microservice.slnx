@@ -9,6 +9,9 @@
   <Folder Name="/Services/Catalog/">
     <Project Path="Services/Catalog/Catalog.API/Catalog.API.csproj" />
   </Folder>
+  <Folder Name="/Services/Discount/">
+    <Project Path="Services/Discount/Discount.Grpc/Discount.Grpc.csproj" Id="1b81a4b2-5e96-43e7-bcd7-2518e5f51dc0" />
+  </Folder>
   <Project Path="docker-compose.dcproj">
     <Build />
   </Project>
