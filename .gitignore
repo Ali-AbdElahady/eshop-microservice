@@ -367,3 +367,4 @@ docs/
 postman/
 Tasks/
 *.postman_collection.json
+.idea/
