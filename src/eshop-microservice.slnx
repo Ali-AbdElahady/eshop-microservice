@@ -12,6 +12,12 @@
   <Folder Name="/Services/Discount/">
     <Project Path="Services/Discount/Discount.Grpc/Discount.Grpc.csproj" Id="1b81a4b2-5e96-43e7-bcd7-2518e5f51dc0" />
   </Folder>
+  <Folder Name="/Services/Ordering/">
+    <Project Path="Services/Ordering/Odering.API/Odering.API.csproj" Id="34e08b23-1d91-4c1b-a73c-d6dca327df4f" />
+    <Project Path="Services/Ordering/Ordering.Application/Ordering.Application.csproj" Id="d57c8a60-83a7-49a5-b317-0e1a35aee2e2" />
+    <Project Path="Services/Ordering/Ordering.Domain/Ordering.Domain.csproj" Id="c0d64498-7e05-4e86-97f2-953170f4ea57" />
+    <Project Path="Services/Ordering/Ordering.Infrastructure/Ordering.Infrastructure.csproj" Id="54f131cb-1b8a-4dcb-b198-779e72575ed2" />
+  </Folder>
   <Project Path="docker-compose.dcproj">
     <Build />
   </Project>
